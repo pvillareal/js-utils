@@ -1,4 +1,4 @@
-function jsonConverter(data, myjson) {
+function xmlToJsonParser(data, myjson) {
     data = data.replaceAll(/>\s+</g, "><");
     const reg = /<([^><\/]+)>([\s\S^<>]*?)<\/(\1)>/g;
     let result = data.matchAll(reg);
@@ -16,4 +16,4 @@ function jsonConverter(data, myjson) {
     return myjson;
 }
 
-module.exports = jsonConverter;
+module.exports = xmlToJsonParser;
