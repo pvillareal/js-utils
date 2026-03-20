@@ -8,9 +8,9 @@ function xmlToJsonParser(data, myjson) {
     }
     result.forEach(element => {
         if (myjson[element[1]] == undefined) {
-            myjson[element[1]] = jsonConverter(element[2], {});
+            myjson[element[1]] = xmlToJsonParser(element[2], {});
         } else {
-            myjson[element[1]] = [...[myjson[element[1]]], jsonConverter(element[2], {})];
+            myjson[element[1]] = [...[myjson[element[1]]], xmlToJsonParser(element[2], {})];
         }
     });
     return myjson;

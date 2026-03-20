@@ -1,0 +1,12 @@
+#!/bin/sh
+
+echo "Running pre-commit checks..."
+
+### Run Tests
+echo $PWD;
+if command -v docker &> /dev/null; then
+    docker run --volume $PWD:/app -w /app node:22.22-alpine npm run test
+else
+    npm run test
+fi
+
